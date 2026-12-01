@@ -47,7 +47,7 @@ Das Funkmodul kann jeweils nur ein Protokoll gleichzeitig empfangen. Deshalb kan
 
 Neu erkannte Sensoren und EC3000-Zähler sind zunächst deaktiviert, damit nicht versehentlich Geräte aus der Nachbarschaft veröffentlicht werden. Schalte im Dashboard jeden gewünschten Eintrag auf **An**. Aktivierte Geräte werden per MQTT Discovery eingebunden und veröffentlichen ihre Messwerte als JSON auf einem retained Topic mit der Endung `/state`. Bei einer MQTT-Neuverbindung oder beim Aktivieren eines Geräts sendet das Gateway den zuletzt empfangenen Messwert erneut.
 
-Das Standard-Basis-Topic lautet `rf868-gateway`. Ein EC3000 veröffentlicht beispielsweise auf `rf868-gateway/ec3000/<hex-id>/state`; der Payload enthält Leistung, Energie, Spannung, Strom und RSSI.
+Das Standard-Basis-Topic lautet `rf868-gateway`. Ein EC3000 veröffentlicht beispielsweise auf `rf868-gateway/ec3000/<hex-id>/state`; der Payload enthält Aliasname, Leistung, Energie, Spannung, Strom und RSSI. LaCrosse-Topics verwenden die dauerhafte logische ID, die sich beim Batteriewechsel nicht ändert; der Payload enthält zusätzlich die aktuelle Funk-ID und den konfigurierten Aliasnamen.
 
 ## Aus dem Quellcode bauen
 

@@ -92,6 +92,7 @@ public:
     JsonDocument doc;
     doc["id"] = s.rfId;
     doc["logical_id"] = s.logicalId;
+    doc["name"] = s.name.length() ? s.name : ("LaCrosse " + String(s.logicalId));
     doc["temperature"] = roundf(s.temperature * 10.0f) / 10.0f;
     if (s.hasHumidity) doc["humidity"] = s.humidity;
     doc["battery_low"] = s.batteryLow;
@@ -175,6 +176,7 @@ public:
     char hexId[5];
     snprintf(hexId, sizeof(hexId), "%04x", d.id);
     JsonDocument doc;
+    doc["name"] = d.name.length() ? d.name : ("EC3000 " + String(hexId));
     doc["power"] = roundf(d.powerW * 10.0f) / 10.0f;
     doc["energy"] = roundf(d.energyKwh * 1000.0f) / 1000.0f;
     doc["voltage"] = roundf(d.voltageV * 10.0f) / 10.0f;

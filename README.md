@@ -47,7 +47,7 @@ The radio listens to only one protocol at a time, so a packet can be missed whil
 
 Newly discovered sensors and EC3000 meters are disabled by default so nearby devices are not published accidentally. In the dashboard, switch each device you want to publish to **On**. Enabled devices are exposed through MQTT Discovery and publish their measurements as JSON on a retained topic ending in `/state`. The gateway republishes the last received values when MQTT reconnects or when a device is enabled.
 
-The default base topic is `rf868-gateway`. For example, an EC3000 publishes to `rf868-gateway/ec3000/<hex-id>/state`; its payload contains power, energy, voltage, current, and RSSI.
+The default base topic is `rf868-gateway`. For example, an EC3000 publishes to `rf868-gateway/ec3000/<hex-id>/state`; its payload contains the configured alias, power, energy, voltage, current, and RSSI. LaCrosse topics use the persistent logical ID, which remains the same after a battery replacement; their payload includes both the current RF ID and configured alias.
 
 ## Build from source
 
