@@ -33,6 +33,14 @@ The flasher installs the bootloader, partition table, and application. A clean i
 3. Enter Wi-Fi and optional MQTT settings in the dashboard. The gateway restarts after saving.
 4. Change the OTA password from its default, `admin`, before exposing the dashboard to an untrusted network.
 
+## One radio for both protocols
+
+**Only one RFM69 module is required.** The gateway automatically reconfigures that same radio and alternates between the LaCrosse and EC3000 receive profiles; a second radio module is not needed.
+
+The default receive windows are 15 seconds for LaCrosse and 75 seconds for EC3000. When the expected LaCrosse sensors have reported, the gateway can switch to EC3000 early; otherwise it changes modes when the window expires. It then returns to LaCrosse after the EC3000 window.
+
+The radio listens to only one protocol at a time, so a packet can be missed while it is tuned to the other profile. This is generally not critical because the sensors send periodic readings: a later reading updates the dashboard and MQTT state. At worst, an update may be delayed until the next listening window. If a sensor reports infrequently, adjust the receive airtime in the dashboard to give that protocol a longer window.
+
 ## Build from source
 
 Install [PlatformIO Core](https://platformio.org/install/cli), then run:
