@@ -49,6 +49,16 @@ Newly discovered sensors and EC3000 meters are disabled by default so nearby dev
 
 The default base topic is `rf868-gateway`. For example, an EC3000 publishes to `rf868-gateway/ec3000/<hex-id>/state`; its payload contains the configured alias, power, energy, voltage, current, and RSSI. LaCrosse topics use the persistent logical ID, which remains the same after a battery replacement; their payload includes both the current RF ID and configured alias.
 
+## Dashboard screenshots
+
+### LaCrosse sensors
+
+![LaCrosse sensor cards showing temperature, humidity, RSSI, battery controls, and measurement history](docs/images/lacrosse-sensors.png)
+
+### EC3000 energy meters
+
+![EC3000 meter cards showing power, energy, relative level, alias names, and measurement history](docs/images/ec3000-meters.png)
+
 ## Build from source
 
 Install [PlatformIO Core](https://platformio.org/install/cli), then run:

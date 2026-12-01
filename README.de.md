@@ -49,6 +49,16 @@ Neu erkannte Sensoren und EC3000-Zähler sind zunächst deaktiviert, damit nicht
 
 Das Standard-Basis-Topic lautet `rf868-gateway`. Ein EC3000 veröffentlicht beispielsweise auf `rf868-gateway/ec3000/<hex-id>/state`; der Payload enthält Aliasname, Leistung, Energie, Spannung, Strom und RSSI. LaCrosse-Topics verwenden die dauerhafte logische ID, die sich beim Batteriewechsel nicht ändert; der Payload enthält zusätzlich die aktuelle Funk-ID und den konfigurierten Aliasnamen.
 
+## Dashboard-Screenshots
+
+### LaCrosse-Sensoren
+
+![LaCrosse-Sensorkarten mit Temperatur, Luftfeuchte, RSSI, Batteriesteuerung und Messverlauf](docs/images/lacrosse-sensors.png)
+
+### EC3000-Energiezähler
+
+![EC3000-Zählerkarten mit Leistung, Energie, Relativwert, Aliasnamen und Messverlauf](docs/images/ec3000-meters.png)
+
 ## Aus dem Quellcode bauen
 
 Installiere [PlatformIO Core](https://platformio.org/install/cli) und führe anschließend folgenden Befehl aus:
