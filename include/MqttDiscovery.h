@@ -103,6 +103,19 @@ public:
     mqtt.publish(topic.c_str(), out.c_str(), true);
   }
 
+  static void clearLaCrosseDiscovery(PubSubClient& mqtt, const GatewayConfig& cfg,
+                                     const LaCrosseSensor& s) {
+    String idStr = String(s.logicalId);
+    String devIdent = "rf868_lx_" + idStr;
+    const char* suffixes[] = {"temp", "hum", "rssi"};
+    for (const char* suffix : suffixes) {
+      String topic = cfg.discoveryPrefix + "/sensor/" + devIdent + "_" + suffix + "/config";
+      mqtt.publish(topic.c_str(), "", true);
+    }
+    String stateTopic = cfg.baseTopic + "/lacrosse/" + idStr + "/state";
+    mqtt.publish(stateTopic.c_str(), "", true);
+  }
+
   static void publishEC3000Discovery(PubSubClient& mqtt, const GatewayConfig& cfg, const EC3000Device& d) {
     char hexId[5];
     snprintf(hexId, sizeof(hexId), "%04x", d.id);
@@ -153,6 +166,8 @@ public:
       String discTopic = cfg.discoveryPrefix + "/sensor/" + devIdent + "_" + s + "/config";
       mqtt.publish(discTopic.c_str(), "", true);
     }
+    String stateTopic = cfg.baseTopic + "/ec3000/" + String(hexId) + "/state";
+    mqtt.publish(stateTopic.c_str(), "", true);
   }
 
   static void publishEC3000State(PubSubClient& mqtt, const GatewayConfig& cfg, const EC3000Device& d) {

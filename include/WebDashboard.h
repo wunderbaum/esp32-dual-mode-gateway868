@@ -798,10 +798,18 @@ inline void setupWebServerRoutes(WebServer& server, GatewayConfig& cfg, PubSubCl
     uint8_t lid = (uint8_t)server.arg("id").toInt();
     for (auto& s : lxList) {
       if (s.logicalId == lid) {
+        bool wasEnabled = s.enabled;
         if (server.hasArg("name")) s.name = server.arg("name");
         if (server.hasArg("enabled")) s.enabled = (server.arg("enabled") == "1");
         DeviceStorage::saveLaCrosseList(lxList);
-        if (s.enabled && mqtt.connected()) MqttDiscovery::publishLaCrosseDiscovery(mqtt, cfg, s);
+        if (mqtt.connected()) {
+          if (s.enabled) {
+            MqttDiscovery::publishLaCrosseDiscovery(mqtt, cfg, s);
+            if (s.lastSeenMs != 0) MqttDiscovery::publishLaCrosseState(mqtt, cfg, s);
+          } else if (wasEnabled) {
+            MqttDiscovery::clearLaCrosseDiscovery(mqtt, cfg, s);
+          }
+        }
         break;
       }
     }
@@ -812,14 +820,18 @@ inline void setupWebServerRoutes(WebServer& server, GatewayConfig& cfg, PubSubCl
     uint16_t eid = (uint16_t)strtol(server.arg("id").c_str(), nullptr, 16);
     for (auto& e : ecList) {
       if (e.id == eid) {
+        bool wasEnabled = e.enabled;
         if (server.hasArg("name")) e.name = server.arg("name");
-        if (server.hasArg("enabled")) {
-          bool en = (server.arg("enabled") == "1");
-          if (e.enabled && !en && mqtt.connected()) MqttDiscovery::clearEC3000Discovery(mqtt, cfg, e);
-          e.enabled = en;
-        }
+        if (server.hasArg("enabled")) e.enabled = (server.arg("enabled") == "1");
         DeviceStorage::saveEC3000List(ecList);
-        if (e.enabled && mqtt.connected()) MqttDiscovery::publishEC3000Discovery(mqtt, cfg, e);
+        if (mqtt.connected()) {
+          if (e.enabled) {
+            MqttDiscovery::publishEC3000Discovery(mqtt, cfg, e);
+            if (e.lastSeenMs != 0) MqttDiscovery::publishEC3000State(mqtt, cfg, e);
+          } else if (wasEnabled) {
+            MqttDiscovery::clearEC3000Discovery(mqtt, cfg, e);
+          }
+        }
         break;
       }
     }

@@ -43,6 +43,12 @@ The default receive windows are 15 seconds for LaCrosse and 75 seconds for EC300
 
 The radio listens to only one protocol at a time, so a packet can be missed while it is tuned to the other profile. This is generally not critical because the sensors send periodic readings: a later reading updates the dashboard and MQTT state. At worst, an update may be delayed until the next listening window. If a sensor reports infrequently, adjust the receive airtime in the dashboard to give that protocol a longer window.
 
+## MQTT publishing
+
+Newly discovered sensors and EC3000 meters are disabled by default so nearby devices are not published accidentally. In the dashboard, switch each device you want to publish to **On**. Enabled devices are exposed through MQTT Discovery and publish their measurements as JSON on a retained topic ending in `/state`. The gateway republishes the last received values when MQTT reconnects or when a device is enabled.
+
+The default base topic is `rf868-gateway`. For example, an EC3000 publishes to `rf868-gateway/ec3000/<hex-id>/state`; its payload contains power, energy, voltage, current, and RSSI.
+
 ## Build from source
 
 Install [PlatformIO Core](https://platformio.org/install/cli), then run:

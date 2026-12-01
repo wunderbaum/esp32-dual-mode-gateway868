@@ -154,10 +154,24 @@ void loop() {
           mqttClient.publish(lwtTopic.c_str(), "online", true);
           MqttDiscovery::publishGatewayDiscovery(mqttClient, gatewayConfig);
           for (const auto& s : lacrosseSensors) {
-            if (s.enabled) MqttDiscovery::publishLaCrosseDiscovery(mqttClient, gatewayConfig, s);
+            if (s.enabled) {
+              MqttDiscovery::publishLaCrosseDiscovery(mqttClient, gatewayConfig, s);
+              if (s.lastSeenMs != 0) {
+                MqttDiscovery::publishLaCrosseState(mqttClient, gatewayConfig, s);
+              }
+            } else {
+              MqttDiscovery::clearLaCrosseDiscovery(mqttClient, gatewayConfig, s);
+            }
           }
           for (const auto& d : ec3000Devices) {
-            if (d.enabled) MqttDiscovery::publishEC3000Discovery(mqttClient, gatewayConfig, d);
+            if (d.enabled) {
+              MqttDiscovery::publishEC3000Discovery(mqttClient, gatewayConfig, d);
+              if (d.lastSeenMs != 0) {
+                MqttDiscovery::publishEC3000State(mqttClient, gatewayConfig, d);
+              }
+            } else {
+              MqttDiscovery::clearEC3000Discovery(mqttClient, gatewayConfig, d);
+            }
           }
         }
       }

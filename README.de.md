@@ -43,6 +43,12 @@ Die voreingestellten Empfangszeitfenster betragen 15 Sekunden für LaCrosse und 
 
 Das Funkmodul kann jeweils nur ein Protokoll gleichzeitig empfangen. Deshalb kann ein Funkpaket verpasst werden, während das Modul auf das andere Empfangsprofil eingestellt ist. Normalerweise ist das unkritisch, weil die Sensoren regelmäßig neue Messwerte senden: Ein späterer Messwert aktualisiert Dashboard und MQTT-Status. Im ungünstigsten Fall verzögert sich die Aktualisierung bis zum nächsten Empfangsfenster. Meldet ein Sensor nur selten, kannst du das Empfangszeitfenster dieses Protokolls im Dashboard verlängern.
 
+## MQTT-Veröffentlichung
+
+Neu erkannte Sensoren und EC3000-Zähler sind zunächst deaktiviert, damit nicht versehentlich Geräte aus der Nachbarschaft veröffentlicht werden. Schalte im Dashboard jeden gewünschten Eintrag auf **An**. Aktivierte Geräte werden per MQTT Discovery eingebunden und veröffentlichen ihre Messwerte als JSON auf einem retained Topic mit der Endung `/state`. Bei einer MQTT-Neuverbindung oder beim Aktivieren eines Geräts sendet das Gateway den zuletzt empfangenen Messwert erneut.
+
+Das Standard-Basis-Topic lautet `rf868-gateway`. Ein EC3000 veröffentlicht beispielsweise auf `rf868-gateway/ec3000/<hex-id>/state`; der Payload enthält Leistung, Energie, Spannung, Strom und RSSI.
+
 ## Aus dem Quellcode bauen
 
 Installiere [PlatformIO Core](https://platformio.org/install/cli) und führe anschließend folgenden Befehl aus:
