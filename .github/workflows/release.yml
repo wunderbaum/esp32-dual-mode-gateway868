@@ -1,0 +1,79 @@
+name: Build, release and deploy web flasher
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      - name: Build ESP32-C3 firmware
+        run: pio run -e esp32-c3-super-mini
+
+      - name: Prepare firmware images and web flasher
+        shell: bash
+        run: |
+          set -euo pipefail
+          build_dir=".pio/build/esp32-c3-super-mini"
+          firmware_dir="dist/webflasher/firmware"
+          release_dir="dist/release"
+          boot_app0="$(find "$HOME/.platformio/packages" -type f -name boot_app0.bin -print -quit)"
+          test -n "$boot_app0"
+          mkdir -p "$firmware_dir" "$release_dir"
+          cp "$build_dir/bootloader.bin" "$firmware_dir/bootloader.bin"
+          cp "$build_dir/partitions.bin" "$firmware_dir/partitions.bin"
+          cp "$boot_app0" "$firmware_dir/boot_app0.bin"
+          cp "$build_dir/firmware.bin" "$firmware_dir/firmware.bin"
+          cp webflasher/index.html webflasher/manifest.json dist/webflasher/
+          version="${GITHUB_REF_NAME#v}"
+          sed -i "s/__VERSION__/${version}/g" dist/webflasher/manifest.json
+          cp "$build_dir/firmware.bin" "$release_dir/rf868-gateway-esp32-c3-ota.bin"
+          sha256sum "$release_dir/rf868-gateway-esp32-c3-ota.bin" > "$release_dir/SHA256SUMS"
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/release/rf868-gateway-esp32-c3-ota.bin \
+            dist/release/SHA256SUMS \
+            --verify-tag \
+            --title "RF868 Dual Gateway $GITHUB_REF_NAME" \
+            --generate-notes
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload web flasher
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/webflasher
+
+      - name: Deploy web flasher
+        id: deployment
+        uses: actions/deploy-pages@v4

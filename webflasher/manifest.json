@@ -1,0 +1,19 @@
+{
+  "$schema": "https://esphome.github.io/esp-web-tools/manifest.schema.json",
+  "name": "RF868 Dual Gateway",
+  "version": "__VERSION__",
+  "summary": "ESP32-C3 gateway for LaCrosse sensors and ELV EC3000 energy meters.",
+  "release_url": "https://github.com/wunderbaum/esp32-dual-mode-gateway868/releases/latest",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-C3",
+      "parts": [
+        { "path": "firmware/bootloader.bin", "offset": 0 },
+        { "path": "firmware/partitions.bin", "offset": 32768 },
+        { "path": "firmware/boot_app0.bin", "offset": 57344 },
+        { "path": "firmware/firmware.bin", "offset": 65536 }
+      ]
+    }
+  ]
+}
