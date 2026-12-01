@@ -1,5 +1,7 @@
 # RF868 Dual Gateway
 
+[English](README.md) | [Deutsch](README.de.md)
+
 ESP32-C3 gateway for LaCrosse temperature/humidity sensors and ELV EC3000 energy meters using an RFM69 radio module. It provides a local web dashboard, MQTT/Home Assistant discovery, configurable receive windows, sensor filtering, and browser-based firmware installation.
 
 > **Tested target:** ESP32-C3 Super Mini. Other PlatformIO environments are included but have not been verified with this project.
